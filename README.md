@@ -72,7 +72,7 @@ The system follows a complete Retrieval-Augmented Generation workflow:
 
 Login and Signup interface with a clean, modern layout.
 
-![Login Page](./assets/ragPdf-login.png)
+![Login Page](src/assets/ragPdf-login.png)
 
 ---
 
@@ -80,7 +80,7 @@ Login and Signup interface with a clean, modern layout.
 
 Time-based greeting and PDF upload interface.
 
-![Greeting Screen](./assets/ragPdf-home.png)
+![Greeting Screen](src/assets/ragPdf-home.png)
 
 ---
 
@@ -88,7 +88,7 @@ Time-based greeting and PDF upload interface.
 
 ChatGPT-style conversation layout with uploaded PDF context.
 
-![Chat Interface](./assets/ragPdf-op.png)
+![Chat Interface](src/assets/ragPdf-op.png)
 
 ---
 
