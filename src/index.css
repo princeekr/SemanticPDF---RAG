@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 90%;
+    --secondary-foreground: 220 20% 10%;
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+
+    --sidebar-background: 30 5% 5%;
+    --sidebar-foreground: 40 10% 75%;
+    --sidebar-primary: 35 70% 55%;
+    --sidebar-primary-foreground: 30 5% 5%;
+    --sidebar-accent: 30 5% 10%;
+    --sidebar-accent-foreground: 40 10% 85%;
+    --sidebar-border: 30 5% 12%;
+    --sidebar-ring: 35 70% 55%;
+
+    /* Chat-specific tokens */
+    --chat-user-bg: 30 30% 20%;
+    --chat-user-fg: 40 15% 90%;
+    --chat-ai-bg: 30 5% 11%;
+    --chat-ai-fg: 40 10% 75%;
+    --chat-input-bg: 30 5% 10%;
+    --chat-input-border: 30 5% 18%;
+    --chat-input-focus: 35 70% 55%;
+
+    /* Auth tokens */
+    --auth-bg: 30 5% 5%;
+    --auth-card: 30 5% 9%;
+    --auth-card-border: 30 5% 14%;
+    --auth-input-bg: 30 5% 7%;
+    --auth-input-border: 30 5% 16%;
+
+    /* Greeting */
+    --greeting-gradient-from: 35 70% 55%;
+    --greeting-gradient-to: 20 80% 50%;
+  }
+
+  .dark {
+    --background: 30 5% 7%;
+    --foreground: 40 10% 85%;
+    --card: 30 5% 9%;
+    --card-foreground: 40 10% 85%;
+    --popover: 30 5% 10%;
+    --popover-foreground: 40 10% 85%;
+    --primary: 35 70% 55%;
+    --primary-foreground: 30 5% 5%;
+    --secondary: 30 5% 13%;
+    --secondary-foreground: 40 10% 80%;
+    --muted: 30 5% 12%;
+    --muted-foreground: 40 5% 50%;
+    --accent: 35 70% 55%;
+    --accent-foreground: 30 5% 5%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 5% 14%;
+    --input: 30 5% 16%;
+    --ring: 35 70% 55%;
+    --sidebar-background: 30 5% 5%;
+    --sidebar-foreground: 40 10% 75%;
+    --sidebar-primary: 35 70% 55%;
+    --sidebar-primary-foreground: 30 5% 5%;
+    --sidebar-accent: 30 5% 10%;
+    --sidebar-accent-foreground: 40 10% 85%;
+    --sidebar-border: 30 5% 12%;
+    --sidebar-ring: 35 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--greeting-gradient-from)), hsl(var(--greeting-gradient-to)));
+  }
+}
+
+@layer components {
+  /* Chat message animations */
+  @keyframes message-in {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes typing-dot {
+    0%, 60%, 100% { opacity: 0.3; transform: scale(0.8); }
+    30% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes greeting-in {
+    0% { opacity: 0; transform: translateY(-10px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+    50% { box-shadow: 0 0 20px 4px hsl(var(--primary) / 0.15); }
+  }
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-message-in {
+    animation: message-in 0.35s ease-out forwards;
+  }
+  .animate-typing-dot {
+    animation: typing-dot 1.4s infinite;
+  }
+  .animate-greeting-in {
+    animation: greeting-in 0.5s ease-out forwards;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s infinite;
+  }
+  .animate-fade-up {
+    animation: fade-up 0.4s ease-out forwards;
+  }
+  .animate-spin-slow {
+    animation: spin-slow 1.5s linear infinite;
+  }
+}
